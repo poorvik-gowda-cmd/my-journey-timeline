@@ -7,6 +7,7 @@ import BackgroundSlideshow from './components/BackgroundSlideshow'
 import HackerLoader from './components/HackerLoader'
 import SplashScreen from './components/SplashScreen'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowLeft } from 'lucide-react'
 import { story } from './data/story'
 
 function App() {
@@ -25,6 +26,11 @@ function App() {
     setTimeout(() => {
       storyRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
+  };
+
+  const goBackToHero = () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setHasStarted(false);
   };
 
   return (
@@ -46,6 +52,17 @@ function App() {
       {/* THE STORY FLOW */}
       {hasStarted && (
         <div ref={storyRef} className="story-mode">
+          {/* Floating Back Button */}
+          <motion.button
+            className="back-to-hero-btn"
+            onClick={goBackToHero}
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            whileHover={{ scale: 1.05 }}
+          >
+            <ArrowLeft size={20} /> <span>HERO</span>
+          </motion.button>
           <Timeline />
           
           <main style={{ background: 'transparent' }}>
