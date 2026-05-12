@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import Hero from './components/Hero'
 import Timeline from './components/Timeline'
 import { ProjectsSection, CertificatesSection } from './components/ExtraSections'
+import BeyondTheScreen from './components/BeyondTheScreen'
 import CustomCursor from './components/CustomCursor'
 import BackgroundSlideshow from './components/BackgroundSlideshow'
 import HackerLoader from './components/HackerLoader'
@@ -24,7 +25,11 @@ function App() {
     setShowLoader(false);
     setHasStarted(true);
     setTimeout(() => {
-      storyRef.current?.scrollIntoView({ behavior: 'smooth' });
+      if (window.location.hash === '#beyond') {
+        document.getElementById('beyond')?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        storyRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }
     }, 100);
   };
 
@@ -68,6 +73,7 @@ function App() {
           <main style={{ background: 'transparent' }}>
             <ProjectsSection />
             <CertificatesSection />
+            <BeyondTheScreen />
           </main>
           
           <footer className="neo-footer">

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { story } from '../data/story';
-import { User, Code, Mail, ChevronRight } from 'lucide-react';
+import { User, Code, Mail, ChevronRight, Users } from 'lucide-react';
 
 const Hero = ({ onStart }) => {
   return (
@@ -44,6 +44,9 @@ const Hero = ({ onStart }) => {
           <div className="neo-hero-actions">
             <button className="neo-start-btn" onClick={onStart}>
               INITIALIZE STORY_MODE <ChevronRight size={32} />
+            </button>
+            <button className="neo-offscreen-btn" onClick={() => { window.location.hash = 'beyond'; onStart(); }}>
+              VIEW_OFFSCREEN_LOG <Users size={24} />
             </button>
             <div className="neo-hero-socials">
               <a href={story.bio.socials.linkedin} target="_blank" className="neo-icon-box" title="LinkedIn"><User size={28} /></a>
